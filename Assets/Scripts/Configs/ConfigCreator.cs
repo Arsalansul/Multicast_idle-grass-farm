@@ -1,0 +1,34 @@
+using UnityEngine;
+using UnityEditor;
+
+public static class ConfigCreator
+{
+    [MenuItem("Grass Farm/Create Configs/Game Config")]
+    public static void CreateGameConfig()
+    {
+        GameConfig config = ScriptableObject.CreateInstance<GameConfig>();
+        AssetDatabase.CreateAsset(config, "Assets/Resources/Configs/GameConfig.asset");
+        AssetDatabase.SaveAssets();
+        EditorUtility.FocusProjectWindow();
+        Selection.activeObject = config;
+    }
+    
+    [MenuItem("Grass Farm/Create Configs/Grass Config")]
+    public static void CreateGrassConfig()
+    {
+        GrassConfig config = ScriptableObject.CreateInstance<GrassConfig>();
+        AssetDatabase.CreateAsset(config, "Assets/Resources/Configs/GrassConfig.asset");
+        AssetDatabase.SaveAssets();
+        EditorUtility.FocusProjectWindow();
+        Selection.activeObject = config;
+    }
+    
+    [MenuItem("Grass Farm/Create All Configs")]
+    public static void CreateAllConfigs()
+    {
+        CreateGameConfig();
+        CreateGrassConfig();
+        
+        Debug.Log("All Tower Defense configs created successfully!");
+    }
+} 

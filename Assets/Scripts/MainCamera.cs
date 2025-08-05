@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CameraMain : MonoBehaviour, ICamera
+public class MainCamera : MonoBehaviour, ICamera
 {
     [SerializeField] private Camera camera;
 

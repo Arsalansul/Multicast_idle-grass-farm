@@ -5,27 +5,48 @@ public class PlayerController : MonoBehaviour, IPlayer
 {
     [SerializeField] private Animator animator; 
     [SerializeField] private float moveSpeed;
+    [SerializeField] private float mowSpeed;
 
     private IGrass grass;
+
+    private bool CanMow => grass != null;
+    private bool mowing;
+    private float mowingTime;
+    
+    private const float BaseTimeToMow = 1.5f;
     
     void Start()
     {
         animator.SetBool(AnimatorParams.walk.ToString(), false);
         animator.SetBool(AnimatorParams.mow.ToString(), false);
+        animator.SetFloat(AnimatorParams.walkSpeedMultiplier.ToString(), moveSpeed);
+        animator.SetFloat(AnimatorParams.mowSpeedMultiplier.ToString(), mowSpeed);
 
         GameEvents.OnGrassTriggerEntered += OnGrassEntered;
         GameEvents.OnGrassTriggerExited += OnGrassExited;
+        GameEvents.OnGrassDestroyed += OnGrassExited;
     }
 
     private void OnDestroy()
     {
         GameEvents.OnGrassTriggerEntered -= OnGrassEntered;
         GameEvents.OnGrassTriggerExited -= OnGrassExited;
+        GameEvents.OnGrassDestroyed -= OnGrassExited;
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (mowing)
+        {
+            mowingTime += Time.deltaTime;
+            if (mowingTime >= BaseTimeToMow/mowSpeed)
+            {
+                GrassMowed();
+            }
+            return;
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Space) && CanMow)
         {
             animator.SetBool(AnimatorParams.walk.ToString(), false);
             Mow();
@@ -50,29 +71,47 @@ public class PlayerController : MonoBehaviour, IPlayer
     public void Move(float horizontalInput, float verticalInput)
     {
         var moveDirection = Vector3.right * horizontalInput + Vector3.forward * verticalInput;
+        moveDirection.y = 0;
         transform.position += moveDirection * moveSpeed * Time.deltaTime;
     }
 
     public void Rotate(float horizontalInput, float verticalInput)
     {
         var movementDirection = Vector3.right * horizontalInput + Vector3.forward * verticalInput;
-        transform.rotation = Quaternion.LookRotation(movementDirection.normalized);
+        Rotate(movementDirection);
     }
 
     public void Mow()
     {
+        Rotate((grass as MonoBehaviour).transform.position - transform.position);
         animator.SetBool(AnimatorParams.mow.ToString(), true);
+        mowing = true;
+    }
+
+    public void StopMowing()
+    {
+        animator.SetBool(AnimatorParams.mow.ToString(), false);
+        mowing = false;
+        mowingTime = 0;
     }
 
     private void OnGrassEntered(IGrass grass)
     {
         this.grass = grass;
-        Debug.Log("grass entered");
     }
 
     private void OnGrassExited(IGrass grass)
     {
         this.grass = null;
-        Debug.Log("grass exited");
+    }
+    private void GrassMowed()
+    {
+        GameEvents.InvokeGrassMowing(grass);
+        StopMowing();
+    }
+    
+    private void Rotate(Vector3 direction)
+    {
+        transform.rotation = Quaternion.LookRotation(direction.normalized);
     }
 }

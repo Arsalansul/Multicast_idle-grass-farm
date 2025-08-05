@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3033fee740424fb20c3b31d2df8ddf, type: 3}
+  m_Name: GrassConfig
+  m_EditorClassIdentifier: 
+  grassBunchesCount: 0
+  grassAmountInBrunch: 0
+  grassReward: 0
+  grassPrefab: {fileID: 0}
+  fieldSize: {x: 0, y: 0}

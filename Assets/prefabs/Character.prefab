@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 5fd40e1307d5a144aa332266e06d178c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 0a5ed45f2fd817f46b209e56efb2287c, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -89,6 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 6951456786597506476}
   moveSpeed: 1
+  mowSpeed: 1
 --- !u!136 &1958613003971864044
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -109,7 +114,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2.71
+  m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1.13, z: 0}
 --- !u!54 &6092124585064562637
@@ -137,7 +142,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 84
   m_CollisionDetection: 0
 --- !u!95 &6951456786597506476 stripped
 Animator:
