@@ -8,10 +8,8 @@ public class PlayerController : MonoBehaviour, IPlayer
     [SerializeField] private float mowSpeed;
 
     private IGrass grass;
-    private ICashBox cashBox;
 
     private bool CanMow => grass != null;
-    private bool CanCashOut => cashBox != null;
     private bool mowing;
     private float mowingTime;
     
@@ -27,8 +25,6 @@ public class PlayerController : MonoBehaviour, IPlayer
         GameEvents.OnGrassTriggerEntered += OnGrassEntered;
         GameEvents.OnGrassTriggerExited += OnGrassExited;
         GameEvents.OnGrassDestroyed += OnGrassExited;
-        GameEvents.OnCashBoxEntered += OnCashBoxEntered;
-        GameEvents.OnCashBoxExited += OnCashBoxExited;
     }
 
     private void OnDestroy()
@@ -36,8 +32,6 @@ public class PlayerController : MonoBehaviour, IPlayer
         GameEvents.OnGrassTriggerEntered -= OnGrassEntered;
         GameEvents.OnGrassTriggerExited -= OnGrassExited;
         GameEvents.OnGrassDestroyed -= OnGrassExited;
-        GameEvents.OnCashBoxEntered -= OnCashBoxEntered;
-        GameEvents.OnCashBoxExited -= OnCashBoxExited;
     }
 
     void Update()
@@ -56,12 +50,6 @@ public class PlayerController : MonoBehaviour, IPlayer
         {
             animator.SetBool(AnimatorParams.walk.ToString(), false);
             Mow();
-            return;
-        }
-
-        if (Input.GetKeyDown(KeyCode.C) && CanCashOut)
-        {
-            CashOutGrass();
             return;
         }
 
@@ -114,22 +102,6 @@ public class PlayerController : MonoBehaviour, IPlayer
     private void Rotate(Vector3 direction)
     {
         transform.rotation = Quaternion.LookRotation(direction.normalized);
-    }
-
-    private void CashOutGrass()
-    {
-        cashBox.CashOutGrass();
-        Debug.Log("Cash out grass");
-    }
-
-    private void OnCashBoxEntered(ICashBox cashBox)
-    {
-        this.cashBox = cashBox;
-    }
-
-    private void OnCashBoxExited(ICashBox cashBox)
-    {
-        this.cashBox = null;
     }
 
     private void CheckMovingInput()

@@ -57,6 +57,7 @@
     <Compile Include="Assets\Scripts\Interfaces\IForge.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IInventory.cs" />
     <Compile Include="Assets\Scripts\Grass.cs" />
+    <Compile Include="Assets\Scripts\UI\CashBoxUI.cs" />
     <Compile Include="Assets\Scripts\Core\GameManager.cs" />
     <Compile Include="Assets\Scripts\Interfaces\ICashBox.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IGrass.cs" />

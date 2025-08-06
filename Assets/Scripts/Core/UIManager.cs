@@ -6,8 +6,10 @@ namespace Core
     {
         [SerializeField] private InventoryUI inventoryUI;
         [SerializeField] private ForgeUI forgeUI;
+        [SerializeField] private CashBoxUI cashBoxUI;
 
         private IForge forge;
+        private ICashBox cashBox;
         
         void Start()
         {
@@ -15,7 +17,12 @@ namespace Core
             GameEvents.OnForgeExited += OnForgeExited;
             GameEvents.OnForgeUIClosed += OnForgeUIClosed;
             
+            GameEvents.OnCashBoxEntered += OnCashBoxEntered;
+            GameEvents.OnCashBoxExited += OnCashBoxExited;
+            GameEvents.OnCashBoxUIClosed += OnCashBoxUIClosed;
+            
             forgeUI.Close();
+            cashBoxUI.Close();
         }
 
         private void OnDestroy()
@@ -23,8 +30,11 @@ namespace Core
             GameEvents.OnForgeEntered -= OnForgeEntered;
             GameEvents.OnForgeExited -= OnForgeExited;
             GameEvents.OnForgeUIClosed -= OnForgeUIClosed;
+            
+            GameEvents.OnCashBoxEntered -= OnCashBoxEntered;
+            GameEvents.OnCashBoxExited -= OnCashBoxExited;
+            GameEvents.OnCashBoxUIClosed -= OnCashBoxUIClosed;
         }
-
         private void OnForgeEntered(IForge forge)
         {
             this.forge = forge;
@@ -43,5 +53,23 @@ namespace Core
         {
             forge = null;
         }
+
+        private void OnCashBoxEntered(ICashBox cashBox)
+        {
+            this.cashBox = cashBox;
+            cashBoxUI.Open(cashBox);
+        }
+
+        private void OnCashBoxExited(ICashBox cashBox)
+        {
+            this.cashBox = null;
+            cashBoxUI.Close();
+        }
+
+        private void OnCashBoxUIClosed()
+        {
+            cashBox = null;
+        }
+
     }
 }

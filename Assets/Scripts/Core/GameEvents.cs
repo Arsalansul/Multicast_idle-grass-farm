@@ -15,6 +15,7 @@ public static class GameEvents
     public static event Action<IForge> OnForgeExited;
     public static event Action OnForgeUIClosed;
     public static event Action<IForge> OnForgeUpgradeScythe;
+    public static event Action OnCashBoxUIClosed;
     
     public static void InvokeGrassTriggerEntered(IGrass target)
     {
@@ -79,5 +80,10 @@ public static class GameEvents
     public static void InvokeForgeUpgradeScythe(IForge forge)
     {
         OnForgeUpgradeScythe?.Invoke(forge);
+    }
+    
+    public static void InvokeCashBoxUIClosed()
+    {
+        OnCashBoxUIClosed?.Invoke();
     }
 }
