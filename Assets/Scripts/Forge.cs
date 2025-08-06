@@ -32,8 +32,6 @@ public class Forge : MonoBehaviour, IForge
 
     public int GetUpgradeScytheCost()
     {
-        var mowingLevel = PlayerPrefs.GetInt("MowingLevel", 1);
-        
-        return mowingLevel * Config.BaseUpgradeScytheCost;
+        return (SaveManager.Instance.GetMowLevel() + 1) * Config.BaseUpgradeScytheCost;
     }
 }

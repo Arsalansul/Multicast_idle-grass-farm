@@ -1,5 +1,3 @@
-using System;
-using Core;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -42,8 +40,7 @@ public class GameManager : MonoBehaviour
 
     private void OnGrassMowing(IGrass grass)
     {
-        var mowingLevel = PlayerPrefs.GetInt("MowingLevel", 1);
-        var grassAmount = mowingLevel * 1; //можно придумать какую-нибудь формулу от уровня mowingLevel
+        var grassAmount = (SaveManager.Instance.GetMowLevel() + 1) * 1; //можно придумать какую-нибудь формулу от уровня mowingLevel
         var minValue = Mathf.Min(grass.Amount, grassAmount);
         inventory.AddGrass(minValue);
         grassManager.OnGrassMowing(grass, minValue);
@@ -54,8 +51,7 @@ public class GameManager : MonoBehaviour
         var cost = forge.GetUpgradeScytheCost();
         if (inventory.Coins < cost) return;
         
-        var mowingLevel = PlayerPrefs.GetInt("MowingLevel", 1);
         inventory.AddCoins(-cost);
-        PlayerPrefs.SetInt("MowingLevel", mowingLevel + 1);
+        SaveManager.Instance.SetMowLevel(SaveManager.Instance.GetMowLevel() + 1);
     }
 }

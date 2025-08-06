@@ -33,6 +33,16 @@ public static class ConfigCreator
         Selection.activeObject = config;
     }
     
+    [MenuItem("Grass Farm/Create Configs/Player Config")]
+    public static void CreatePlayerConfig()
+    {
+        PlayerConfig config = ScriptableObject.CreateInstance<PlayerConfig>();
+        AssetDatabase.CreateAsset(config, "Assets/Resources/Configs/PlayerConfig.asset");
+        AssetDatabase.SaveAssets();
+        EditorUtility.FocusProjectWindow();
+        Selection.activeObject = config;
+    }
+    
     [MenuItem("Grass Farm/Create All Configs")]
     public static void CreateAllConfigs()
     {

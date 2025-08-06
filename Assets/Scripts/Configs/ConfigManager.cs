@@ -8,6 +8,7 @@ public class ConfigManager : MonoBehaviour
     [SerializeField] private GameConfig gameConfig;
     [SerializeField] private GrassConfig grassConfig;
     [SerializeField] private ForgeConfig forgeConfig;
+    [SerializeField] private PlayerConfig playerConfig;
     
     private void Awake()
     {
@@ -31,9 +32,12 @@ public class ConfigManager : MonoBehaviour
             grassConfig = Resources.Load<GrassConfig>("Configs/GrassConfig");
         if (forgeConfig == null)
             forgeConfig = Resources.Load<ForgeConfig>("Configs/ForgeConfig");
+        if (playerConfig == null)
+            playerConfig = Resources.Load<PlayerConfig>("Configs/PlayerConfig");
     }
     
     public GameConfig GetGameConfig() => gameConfig;
     public GrassConfig GetGrassConfig() => grassConfig;
     public ForgeConfig GetForgeConfig() => forgeConfig;
+    public PlayerConfig GetPlayerConfig() => playerConfig;
 } 

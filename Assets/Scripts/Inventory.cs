@@ -9,21 +9,21 @@ public class Inventory
 
     public Inventory()
     {
-        coins = PlayerPrefs.GetInt("Coins", 0);
-        grassCount = PlayerPrefs.GetInt("Grass", 0);
+        coins = SaveManager.Instance.GetCoins();
+        grassCount = SaveManager.Instance.GetGrass();
     }
     
     public void AddCoins(int value)
     {
         coins += value;
-        PlayerPrefs.SetInt("Coins", coins);
+        SaveManager.Instance.SetCoins(coins);
         GameEvents.InvokeCoinsChanged(coins);
     }
 
     public void AddGrass(int value)
     {
         grassCount += value;
-        PlayerPrefs.SetInt("Grass", grassCount);
+        SaveManager.Instance.SetGrass(grassCount);
         GameEvents.InvokeGrassCollectedChanged(grassCount);
     }
 

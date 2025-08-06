@@ -3,20 +3,23 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour, IPlayer
 {
-    [SerializeField] private Animator animator; 
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private float mowSpeed;
+    [SerializeField] private Animator animator;
 
     private IGrass grass;
 
     private bool CanMow => grass != null;
     private bool mowing;
     private float mowingTime;
+    private float moveSpeed;
+    private float mowSpeed;
     
-    private const float BaseTimeToMow = 1.5f;
+    private PlayerConfig config => ConfigManager.Instance.GetPlayerConfig();
     
     void Start()
     {
+        moveSpeed = config.BaseMoveSpeed + SaveManager.Instance.GetMoveSpeedLevel();
+        mowSpeed = SaveManager.Instance.GetMowSpeedLevel() + 1;
+        
         animator.SetBool(AnimatorParams.walk.ToString(), false);
         animator.SetBool(AnimatorParams.mow.ToString(), false);
         animator.SetFloat(AnimatorParams.walkSpeedMultiplier.ToString(), moveSpeed);
@@ -39,7 +42,7 @@ public class PlayerController : MonoBehaviour, IPlayer
         if (mowing)
         {
             mowingTime += Time.deltaTime;
-            if (mowingTime >= BaseTimeToMow/mowSpeed)
+            if (mowingTime >= config.BaseTimeToMow/mowSpeed)
             {
                 GrassMowed();
             }

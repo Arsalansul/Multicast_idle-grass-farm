@@ -50,6 +50,7 @@
     <Compile Include="Assets\Scripts\Configs\GrassConfig.cs" />
     <Compile Include="Assets\Scripts\Forge.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IPlayer.cs" />
+    <Compile Include="Assets\Scripts\Configs\PlayerConfig.cs" />
     <Compile Include="Assets\Scripts\CashBox.cs" />
     <Compile Include="Assets\Scripts\Core\GrassManager.cs" />
     <Compile Include="Assets\Scripts\Enums\AnimatorParams.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Assets\Scripts\Core\GameEvents.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\UI\ForgeUI.cs" />
+    <Compile Include="Assets\Scripts\Core\SaveManager.cs" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
