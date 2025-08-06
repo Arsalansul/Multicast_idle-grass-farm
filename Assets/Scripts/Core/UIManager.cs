@@ -23,6 +23,7 @@ namespace Core
             
             forgeUI.Close();
             cashBoxUI.Close();
+            inventoryUI.UpdateAll(SaveManager.Instance.GetCoins(), SaveManager.Instance.GetGrass());
         }
 
         private void OnDestroy()
@@ -70,6 +71,5 @@ namespace Core
         {
             cashBox = null;
         }
-
     }
 }

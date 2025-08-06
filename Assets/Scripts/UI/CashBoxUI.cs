@@ -24,12 +24,12 @@ public class CashBoxUI : MonoBehaviour
     public void Open(ICashBox cashBox)
     {
         this.cashBox = cashBox;
-        // UpdateUpgradeScytheButtonText();
         gameObject.SetActive(true);
     }
 
     private void CashOut()
     {
         GameEvents.InvokeGrassCashOut();
+        Close();
     }
 }

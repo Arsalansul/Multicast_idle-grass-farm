@@ -27,4 +27,10 @@ public class InventoryUI : MonoBehaviour
     {
         grassCollectedText.text = $"grass collected: {count}";
     }
+
+    public void UpdateAll(int coins, int grass)
+    {
+        OnCoinsChanged(coins);
+        OnGrassCollectedChanged(grass);
+    }
 }

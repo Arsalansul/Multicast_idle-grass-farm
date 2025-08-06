@@ -15,8 +15,6 @@ public class GameManager : MonoBehaviour
     {
         camera.SetTarget(player.transform);
         inventory = new Inventory();
-        inventory.AddCoins(0);
-        inventory.AddGrass(0);
         
         grassManager = new GrassManager();
 
