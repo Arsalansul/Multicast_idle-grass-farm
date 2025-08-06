@@ -1,16 +1,17 @@
 using System;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour, IPlayer
+public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 {
     [SerializeField] private Animator animator;
 
     private IGrass grass;
+    
+    private float moveSpeed;
 
     private bool CanMow => grass != null;
     private bool mowing;
     private float mowingTime;
-    private float moveSpeed;
     private float mowSpeed;
     
     private PlayerConfig config => ConfigManager.Instance.GetPlayerConfig();
@@ -59,17 +60,15 @@ public class PlayerController : MonoBehaviour, IPlayer
         CheckMovingInput();
     }
 
-    public void Move(float horizontalInput, float verticalInput)
+    public void Move(Vector3 moveDirection)
     {
-        var moveDirection = Vector3.right * horizontalInput + Vector3.forward * verticalInput;
         moveDirection.y = 0;
-        transform.position += moveDirection * moveSpeed * Time.deltaTime;
+        transform.position += moveDirection.normalized * moveSpeed * Time.deltaTime;
     }
-
-    public void Rotate(float horizontalInput, float verticalInput)
+    
+    public void Rotate(Vector3 direction)
     {
-        var movementDirection = Vector3.right * horizontalInput + Vector3.forward * verticalInput;
-        Rotate(movementDirection);
+        transform.rotation = Quaternion.LookRotation(direction.normalized);
     }
 
     public void Mow()
@@ -101,11 +100,6 @@ public class PlayerController : MonoBehaviour, IPlayer
         GameEvents.InvokeGrassMowing(grass);
         StopMowing();
     }
-    
-    private void Rotate(Vector3 direction)
-    {
-        transform.rotation = Quaternion.LookRotation(direction.normalized);
-    }
 
     private void CheckMovingInput()
     {
@@ -115,8 +109,8 @@ public class PlayerController : MonoBehaviour, IPlayer
         if (horizontalInput != 0 || verticalInput != 0)
         {
             animator.SetBool(AnimatorParams.walk.ToString(), true);
-            Move(horizontalInput, verticalInput);
-            Rotate(horizontalInput, verticalInput);
+            Move(Vector3.right * horizontalInput + Vector3.forward * verticalInput);
+            Rotate(Vector3.right * horizontalInput + Vector3.forward * verticalInput);
         }
 
         if (horizontalInput == 0 && verticalInput == 0)

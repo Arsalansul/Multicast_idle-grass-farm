@@ -9,8 +9,8 @@ public static class GameEvents
     public static event Action<int> OnCoinsChanged;
     public static event Action<int> OnGrassCollectedChanged;
     public static event Action OnGrassCashOut;
-    public static event Action<ICashBox> OnCashBoxEntered;
-    public static event Action<ICashBox> OnCashBoxExited;
+    public static event Action<CashBox> OnCashBoxEntered;
+    public static event Action<CashBox> OnCashBoxExited;
     public static event Action<IForge> OnForgeEntered;
     public static event Action<IForge> OnForgeExited;
     public static event Action OnForgeUIClosed;
@@ -52,12 +52,12 @@ public static class GameEvents
         OnGrassCashOut?.Invoke();
     }
     
-    public static void InvokeCashBoxEntered(ICashBox cashBox)
+    public static void InvokeCashBoxEntered(CashBox cashBox)
     {
         OnCashBoxEntered?.Invoke(cashBox);
     }
     
-    public static void InvokeCashBoxExited(ICashBox cashBox)
+    public static void InvokeCashBoxExited(CashBox cashBox)
     {
         OnCashBoxExited?.Invoke(cashBox);
     }

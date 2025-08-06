@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
         camera.SetTarget(player.transform);
         inventory = new Inventory();
         
-        grassManager = new GrassManager();
+        grassManager = new GrassManager(GameConfig.FieldSize);
 
         GameEvents.OnGrassMowing += OnGrassMowing;
         GameEvents.OnGrassCashOut += OnGrassCashOut;

@@ -48,8 +48,9 @@
     <Compile Include="Assets\Scripts\Configs\ConfigManager.cs" />
     <Compile Include="Assets\Scripts\MainCamera.cs" />
     <Compile Include="Assets\Scripts\Configs\GrassConfig.cs" />
+    <Compile Include="Assets\Scripts\NPC.cs" />
     <Compile Include="Assets\Scripts\Forge.cs" />
-    <Compile Include="Assets\Scripts\Interfaces\IPlayer.cs" />
+    <Compile Include="Assets\Scripts\Utils\SpawnHandler.cs" />
     <Compile Include="Assets\Scripts\Configs\PlayerConfig.cs" />
     <Compile Include="Assets\Scripts\CashBox.cs" />
     <Compile Include="Assets\Scripts\Core\GrassManager.cs" />
@@ -60,12 +61,13 @@
     <Compile Include="Assets\Scripts\Grass.cs" />
     <Compile Include="Assets\Scripts\UI\CashBoxUI.cs" />
     <Compile Include="Assets\Scripts\Core\GameManager.cs" />
-    <Compile Include="Assets\Scripts\Interfaces\ICashBox.cs" />
+    <Compile Include="Assets\Scripts\Interfaces\ICharacter.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IGrass.cs" />
     <Compile Include="Assets\Scripts\Configs\GameConfig.cs" />
     <Compile Include="Assets\Scripts\Configs\ConfigCreator.cs" />
+    <Compile Include="Assets\Scripts\Core\NPCManager.cs" />
     <Compile Include="Assets\Scripts\Core\UIManager.cs" />
-    <Compile Include="Assets\Scripts\Interfaces\ICamera.cs" />
+    <Compile Include="Assets\Scripts\Enums\NpcStates.cs" />
     <Compile Include="Assets\Scripts\UI\UpgradeScytheButton.cs" />
     <Compile Include="Assets\Scripts\Configs\ForgeConfig.cs" />
     <Compile Include="Assets\Scripts\UI\InventoryUI.cs" />
@@ -73,6 +75,7 @@
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\UI\ForgeUI.cs" />
     <Compile Include="Assets\Scripts\Core\SaveManager.cs" />
+    <Compile Include="Assets\Scripts\Interfaces\IFarmer.cs" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />

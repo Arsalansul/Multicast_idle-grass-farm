@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CashBox : MonoBehaviour, ICashBox
+public class CashBox : MonoBehaviour
 {
     void OnTriggerEnter(Collider other) 
     {

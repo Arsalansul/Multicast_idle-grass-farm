@@ -6,7 +6,7 @@ public class CashBoxUI : MonoBehaviour
     [SerializeField] private Button closeButton;
     [SerializeField] private Button cashOutButton;
 
-    private ICashBox cashBox;
+    private CashBox cashBox;
     
     void Start()
     {
@@ -21,7 +21,7 @@ public class CashBoxUI : MonoBehaviour
         GameEvents.InvokeCashBoxUIClosed();
     }
 
-    public void Open(ICashBox cashBox)
+    public void Open(CashBox cashBox)
     {
         this.cashBox = cashBox;
         gameObject.SetActive(true);

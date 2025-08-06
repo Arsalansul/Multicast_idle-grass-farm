@@ -12,3 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae48ca057d66e740b5ab1f29a8398f0, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
+  npcCount: 100
+  fieldSize: {x: 40, y: 40}
+  npcPrefab: {fileID: -8274956806682146455, guid: 7b6d690e35743024f8ed77368defa1f7, type: 3}
+  npcMoveSpeed: 0

@@ -9,7 +9,7 @@ namespace Core
         [SerializeField] private CashBoxUI cashBoxUI;
 
         private IForge forge;
-        private ICashBox cashBox;
+        private CashBox cashBox;
         
         void Start()
         {
@@ -55,13 +55,13 @@ namespace Core
             forge = null;
         }
 
-        private void OnCashBoxEntered(ICashBox cashBox)
+        private void OnCashBoxEntered(CashBox cashBox)
         {
             this.cashBox = cashBox;
             cashBoxUI.Open(cashBox);
         }
 
-        private void OnCashBoxExited(ICashBox cashBox)
+        private void OnCashBoxExited(CashBox cashBox)
         {
             this.cashBox = null;
             cashBoxUI.Close();
