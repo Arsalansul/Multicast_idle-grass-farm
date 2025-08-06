@@ -49,11 +49,14 @@
     <Compile Include="Assets\Scripts\MainCamera.cs" />
     <Compile Include="Assets\Scripts\Configs\GrassConfig.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IPlayer.cs" />
+    <Compile Include="Assets\Scripts\CashBox.cs" />
     <Compile Include="Assets\Scripts\Core\GrassManager.cs" />
     <Compile Include="Assets\Scripts\Enums\AnimatorParams.cs" />
+    <Compile Include="Assets\Scripts\Inventory.cs" />
+    <Compile Include="Assets\Scripts\Interfaces\IInventory.cs" />
     <Compile Include="Assets\Scripts\Grass.cs" />
     <Compile Include="Assets\Scripts\Core\GameManager.cs" />
-    <Compile Include="Assets\Scripts\Core\Inventory.cs" />
+    <Compile Include="Assets\Scripts\Interfaces\ICashBox.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IGrass.cs" />
     <Compile Include="Assets\Scripts\Configs\GameConfig.cs" />
     <Compile Include="Assets\Scripts\Configs\ConfigCreator.cs" />

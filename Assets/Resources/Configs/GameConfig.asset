@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae48ca057d66e740b5ab1f29a8398f0, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  mowingLevel: 0
+  mowingLevel: 1

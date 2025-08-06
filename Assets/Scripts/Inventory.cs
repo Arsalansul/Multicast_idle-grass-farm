@@ -14,4 +14,10 @@ public class Inventory
         grassCount += value;
         GameEvents.InvokeGrassCollectedChanged(grassCount);
     }
+
+    public void CashOutGrass(int cost)
+    {
+        AddCoins(grassCount * cost);
+        AddGrass(-grassCount);
+    }
 }

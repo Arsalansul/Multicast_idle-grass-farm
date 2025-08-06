@@ -8,6 +8,9 @@ public static class GameEvents
     public static event Action<IGrass> OnGrassMowing;
     public static event Action<int> OnCoinsChanged;
     public static event Action<int> OnGrassCollectedChanged;
+    public static event Action OnGrassCashOut;
+    public static event Action<ICashBox> OnCashBoxEntered;
+    public static event Action<ICashBox> OnCashBoxExited;
     
     public static void InvokeGrassTriggerEntered(IGrass target)
     {
@@ -37,5 +40,20 @@ public static class GameEvents
     public static void InvokeGrassCollectedChanged(int count)
     {
         OnGrassCollectedChanged?.Invoke(count);
+    }
+    
+    public static void InvokeGrassCashOut()
+    {
+        OnGrassCashOut?.Invoke();
+    }
+    
+    public static void InvokeCashBoxEntered(ICashBox cashBox)
+    {
+        OnCashBoxEntered?.Invoke(cashBox);
+    }
+    
+    public static void InvokeCashBoxExited(ICashBox cashBox)
+    {
+        OnCashBoxExited?.Invoke(cashBox);
     }
 }

@@ -9,7 +9,8 @@ public class GameManager : MonoBehaviour
     private Inventory inventory;
     private GrassManager grassManager;
     
-    private GameConfig gameConfig => ConfigManager.Instance.GetGameConfig();
+    private GameConfig GameConfig => ConfigManager.Instance.GetGameConfig();
+    private GrassConfig GrassConfig => ConfigManager.Instance.GetGrassConfig();
 
     void Start()
     {
@@ -21,17 +22,24 @@ public class GameManager : MonoBehaviour
         grassManager = new GrassManager();
 
         GameEvents.OnGrassMowing += OnGrassMowing;
+        GameEvents.OnGrassCashOut += OnGrassCashOut;
     }
 
     void OnDestroy()
     {
         GameEvents.OnGrassMowing -= OnGrassMowing;
+        GameEvents.OnGrassCashOut -= OnGrassCashOut;
         grassManager.OnDestroy();
+    }
+
+    private void OnGrassCashOut()
+    {
+        inventory.CashOutGrass(GrassConfig.GrassReward);
     }
 
     private void OnGrassMowing(IGrass grass)
     {
-        var grassAmount = gameConfig.MowingLevel;
+        var grassAmount = GameConfig.MowingLevel;
         inventory.AddGrass(grassAmount);
         grassManager.OnGrassMowing(grass, grassAmount);
     }
