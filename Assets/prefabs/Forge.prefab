@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 4091261618896806493}
   - component: {fileID: 1156837737674055305}
   - component: {fileID: 1203949166024170338}
+  - component: {fileID: 3356270910041176039}
+  - component: {fileID: 800969218098898762}
   m_Layer: 0
   m_Name: Forge
   m_TagString: Untagged
@@ -105,3 +107,36 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.0374594, y: 5.2067432, z: 5.7038774}
   m_Center: {x: 0.0000015497208, y: 2.6033711, z: 0.00000059604645}
+--- !u!65 &3356270910041176039
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2440218559804621650}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.0692673, y: 5.2067432, z: 2.1353073}
+  m_Center: {x: 0.097492576, y: 2.6033711, z: 2.9334228}
+--- !u!114 &800969218098898762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2440218559804621650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae360de2a9f14219b46b1c97eb81913f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

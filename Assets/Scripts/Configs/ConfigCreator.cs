@@ -23,11 +23,22 @@ public static class ConfigCreator
         Selection.activeObject = config;
     }
     
+    [MenuItem("Grass Farm/Create Configs/Forge Config")]
+    public static void CreateForgeConfig()
+    {
+        ForgeConfig config = ScriptableObject.CreateInstance<ForgeConfig>();
+        AssetDatabase.CreateAsset(config, "Assets/Resources/Configs/ForgeConfig.asset");
+        AssetDatabase.SaveAssets();
+        EditorUtility.FocusProjectWindow();
+        Selection.activeObject = config;
+    }
+    
     [MenuItem("Grass Farm/Create All Configs")]
     public static void CreateAllConfigs()
     {
         CreateGameConfig();
         CreateGrassConfig();
+        CreateForgeConfig();
         
         Debug.Log("All Tower Defense configs created successfully!");
     }

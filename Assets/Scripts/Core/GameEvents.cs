@@ -11,6 +11,10 @@ public static class GameEvents
     public static event Action OnGrassCashOut;
     public static event Action<ICashBox> OnCashBoxEntered;
     public static event Action<ICashBox> OnCashBoxExited;
+    public static event Action<IForge> OnForgeEntered;
+    public static event Action<IForge> OnForgeExited;
+    public static event Action OnForgeUIClosed;
+    public static event Action<IForge> OnForgeUpgradeScythe;
     
     public static void InvokeGrassTriggerEntered(IGrass target)
     {
@@ -55,5 +59,25 @@ public static class GameEvents
     public static void InvokeCashBoxExited(ICashBox cashBox)
     {
         OnCashBoxExited?.Invoke(cashBox);
+    }
+    
+    public static void InvokeForgeEntered(IForge forge)
+    {
+        OnForgeEntered?.Invoke(forge);
+    }
+    
+    public static void InvokeForgeExited(IForge forge)
+    {
+        OnForgeExited?.Invoke(forge);
+    }
+    
+    public static void InvokeForgeUIClosed()
+    {
+        OnForgeUIClosed?.Invoke();
+    }
+    
+    public static void InvokeForgeUpgradeScythe(IForge forge)
+    {
+        OnForgeUpgradeScythe?.Invoke(forge);
     }
 }

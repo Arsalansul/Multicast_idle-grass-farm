@@ -1,3 +1,4 @@
+using System;
 using Core;
 using UnityEngine;
 
@@ -23,12 +24,14 @@ public class GameManager : MonoBehaviour
 
         GameEvents.OnGrassMowing += OnGrassMowing;
         GameEvents.OnGrassCashOut += OnGrassCashOut;
+        GameEvents.OnForgeUpgradeScythe += OnUpgradeScythe;
     }
 
     void OnDestroy()
     {
         GameEvents.OnGrassMowing -= OnGrassMowing;
         GameEvents.OnGrassCashOut -= OnGrassCashOut;
+        GameEvents.OnForgeUpgradeScythe -= OnUpgradeScythe;
         grassManager.OnDestroy();
     }
 
@@ -39,8 +42,20 @@ public class GameManager : MonoBehaviour
 
     private void OnGrassMowing(IGrass grass)
     {
-        var grassAmount = GameConfig.MowingLevel;
-        inventory.AddGrass(grassAmount);
-        grassManager.OnGrassMowing(grass, grassAmount);
+        var mowingLevel = PlayerPrefs.GetInt("MowingLevel", 1);
+        var grassAmount = mowingLevel * 1; //можно придумать какую-нибудь формулу от уровня mowingLevel
+        var minValue = Mathf.Min(grass.Amount, grassAmount);
+        inventory.AddGrass(minValue);
+        grassManager.OnGrassMowing(grass, minValue);
+    }
+
+    private void OnUpgradeScythe(IForge forge)
+    {
+        var cost = forge.GetUpgradeScytheCost();
+        if (inventory.Coins < cost) return;
+        
+        var mowingLevel = PlayerPrefs.GetInt("MowingLevel", 1);
+        inventory.AddCoins(-cost);
+        PlayerPrefs.SetInt("MowingLevel", mowingLevel + 1);
     }
 }
