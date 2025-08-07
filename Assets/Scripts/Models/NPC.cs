@@ -18,21 +18,18 @@ public class NPC : MonoBehaviour, ICharacter
 
     void Update()
     {
+        if (targetPoint == Vector3.up) return;
         if ((targetPoint - transform.position).magnitude < 0.1f)
         {
             targetPoint = Vector3.up;
             OnTargeted?.Invoke(this);
-        }
-        
-        if (targetPoint != Vector3.up)
-        {
-            animator.SetBool(AnimatorParams.walk.ToString(), true);
-            Move(targetPoint - transform.position);
-            Rotate(targetPoint - transform.position);
+
+            animator.SetBool(AnimatorParams.walk.ToString(), false);
             return;
         }
-
-        animator.SetBool(AnimatorParams.walk.ToString(), false);
+        animator.SetBool(AnimatorParams.walk.ToString(), true);
+        Move(targetPoint - transform.position);
+        Rotate(targetPoint - transform.position);
     }
 
     public void Initialize(float speed, Action<NPC> onNpcTargeted, Action<NPC> onWantCashOut, Action<NPC> onRoamingStart)

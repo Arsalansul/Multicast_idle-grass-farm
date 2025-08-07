@@ -29,7 +29,7 @@ public class NPCManager : MonoBehaviour
         foreach (var npc in npcs)
         {
             npc.Initialize(gameConfig.NpcMoveSpeed, OnNpcTargeted, OnWantCashOut, OnRoamingStart);
-            npc.SetState(NpcStates.Roaming);
+            SetNpcRandomState(npc);
         }
     }
 
@@ -43,13 +43,7 @@ public class NPCManager : MonoBehaviour
         switch (npc.State)
         {
             case NpcStates.Roaming:
-                var chance = Random.value;
-                if (chance <= gameConfig.ChanceWantToCashOut)
-                {
-                    npc.SetState(NpcStates.WantCashOut);
-                    break;
-                }
-                npc.SetTarget(GetRandomPosition());
+                SetNpcRandomState(npc);
                 break;
             case NpcStates.WantCashOut:
                 npc.SetState(NpcStates.InLine);
@@ -63,7 +57,7 @@ public class NPCManager : MonoBehaviour
     
     private void OnWantCashOut(NPC npc)
     {
-        npc.SetTarget(cashBox.GetQueuePosition());
+        npc.SetTarget(cashBox.GetQueuePosition() + cashBox.QueueDirection);
     }
 
     private void OnRoamingStart(NPC npc)
@@ -90,6 +84,16 @@ public class NPCManager : MonoBehaviour
                 npc.SetTarget(npc.TargetPoint - cashBox.QueueDirection);
             }
         }
-        
+    }
+
+    private void SetNpcRandomState(NPC npc)
+    {
+        var chance = Random.value;
+        if (chance <= gameConfig.ChanceWantToCashOut)
+        {
+            npc.SetState(NpcStates.WantCashOut);
+            return;
+        }
+        npc.SetTarget(GetRandomPosition());
     }
 }
