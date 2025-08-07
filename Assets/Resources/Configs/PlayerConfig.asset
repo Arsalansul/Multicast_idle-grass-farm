@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73292589268448cfa6012dd02e10447c, type: 3}
   m_Name: PlayerConfig
   m_EditorClassIdentifier: 
-  baseMoveSpeed: 1
+  baseMoveSpeed: 2
   baseTimeToMow: 1.5

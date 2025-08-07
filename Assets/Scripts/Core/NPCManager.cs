@@ -5,6 +5,7 @@ using UnityEngine;
 public class NPCManager : MonoBehaviour
 {
     [SerializeField] private Transform waypointsParent;
+    [SerializeField] private CashBox cashBox;
     
     private List<NPC> npcs;
     private List<Transform> waypoints;
@@ -13,6 +14,7 @@ public class NPCManager : MonoBehaviour
     
     void Start()
     {
+        GameEvents.OnCashBoxCharacterLeaveLine += OnCashBoxCharacterLeaveLine;
         waypoints = waypointsParent.GetComponentsInChildren<Transform>().ToList();
         SpawnNpc();
     }
@@ -26,20 +28,45 @@ public class NPCManager : MonoBehaviour
 
         foreach (var npc in npcs)
         {
-            npc.OnTargeted += OnNpcTargeted;
-            npc.Initialize(gameConfig.NpcMoveSpeed, GetRandomPosition());
+            npc.Initialize(gameConfig.NpcMoveSpeed, OnNpcTargeted, OnWantCashOut, OnRoamingStart);
+            npc.SetState(NpcStates.Roaming);
         }
     }
 
     void OnDestroy()
     {
-        foreach (var npc in npcs)
-        {
-            npc.OnTargeted -= OnNpcTargeted;
-        }
+        GameEvents.OnCashBoxCharacterLeaveLine -= OnCashBoxCharacterLeaveLine;
     }
 
     private void OnNpcTargeted(NPC npc)
+    {
+        switch (npc.State)
+        {
+            case NpcStates.Roaming:
+                var chance = Random.value;
+                if (chance <= gameConfig.ChanceWantToCashOut)
+                {
+                    npc.SetState(NpcStates.WantCashOut);
+                    break;
+                }
+                npc.SetTarget(GetRandomPosition());
+                break;
+            case NpcStates.WantCashOut:
+                npc.SetState(NpcStates.InLine);
+                cashBox.EnqueueCharacter(npc);
+                npc.SetTarget(cashBox.GetQueuePosition());
+                break;
+            case NpcStates.InLine:
+                break;
+        }
+    }
+    
+    private void OnWantCashOut(NPC npc)
+    {
+        npc.SetTarget(cashBox.GetQueuePosition());
+    }
+
+    private void OnRoamingStart(NPC npc)
     {
         npc.SetTarget(GetRandomPosition());
     }
@@ -47,5 +74,22 @@ public class NPCManager : MonoBehaviour
     private Vector3 GetRandomPosition()
     {
         return waypoints[Random.Range(0, waypoints.Count)].position;
+    }
+
+    private void OnCashBoxCharacterLeaveLine(CashBox cashBox, ICharacter character)
+    {
+        if (character is NPC npcCurrent)
+        {
+            npcCurrent.SetState(NpcStates.Roaming);
+        }
+
+        foreach (var npc in npcs)
+        {
+            if (npc.State == NpcStates.InLine)
+            {
+                npc.SetTarget(npc.TargetPoint - cashBox.QueueDirection);
+            }
+        }
+        
     }
 }

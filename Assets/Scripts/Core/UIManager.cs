@@ -7,20 +7,14 @@ namespace Core
         [SerializeField] private InventoryUI inventoryUI;
         [SerializeField] private ForgeUI forgeUI;
         [SerializeField] private CashBoxUI cashBoxUI;
-
-        private IForge forge;
-        private CashBox cashBox;
         
         void Start()
         {
             GameEvents.OnForgeEntered += OnForgeEntered;
             GameEvents.OnForgeExited += OnForgeExited;
-            GameEvents.OnForgeUIClosed += OnForgeUIClosed;
             
             GameEvents.OnCashBoxEntered += OnCashBoxEntered;
             GameEvents.OnCashBoxExited += OnCashBoxExited;
-            GameEvents.OnCashBoxUIClosed += OnCashBoxUIClosed;
-            GameEvents.OnCashBoxUIWantToQueue += OnCashBoxUIWantToQueue;
             GameEvents.OnGrassCashOut += OnGrassCashOut;
             
             forgeUI.Close();
@@ -32,17 +26,13 @@ namespace Core
         {
             GameEvents.OnForgeEntered -= OnForgeEntered;
             GameEvents.OnForgeExited -= OnForgeExited;
-            GameEvents.OnForgeUIClosed -= OnForgeUIClosed;
             
             GameEvents.OnCashBoxEntered -= OnCashBoxEntered;
             GameEvents.OnCashBoxExited -= OnCashBoxExited;
-            GameEvents.OnCashBoxUIClosed -= OnCashBoxUIClosed;
-            GameEvents.OnCashBoxUIWantToQueue -= OnCashBoxUIWantToQueue;
             GameEvents.OnGrassCashOut -= OnGrassCashOut;
         }
         private void OnForgeEntered(IForge forge)
         {
-            this.forge = forge;
             forgeUI.Open(forge);
         }
         
@@ -50,18 +40,11 @@ namespace Core
         {
             if (forge == null) return;
             
-            this.forge = null;
             forgeUI.Close();
-        }
-
-        private void OnForgeUIClosed()
-        {
-            forge = null;
         }
 
         private void OnCashBoxEntered(CashBox cashBox)
         {
-            this.cashBox = cashBox;
             var uiState = cashBox.IsPlayerInQueue ? 
                 (cashBox.IsNextInQueueIsPlayer ? CashBoxUIStates.canCashout : CashBoxUIStates.inQueue) : 
                 CashBoxUIStates.wantToQueue;
@@ -71,20 +54,8 @@ namespace Core
 
         private void OnCashBoxExited(CashBox cashBox)
         {
-            this.cashBox = null;
-            
             var uiState = cashBox.IsPlayerInQueue ? CashBoxUIStates.inQueue : CashBoxUIStates.closed;
             cashBoxUI.SetState(uiState);
-        }
-
-        private void OnCashBoxUIClosed()
-        {
-            cashBox = null;
-        }
-
-        private void OnCashBoxUIWantToQueue(CashBox cashBox)
-        {
-            cashBox.EnqueuePlayer();
         }
 
         private void OnGrassCashOut()

@@ -16,3 +16,4 @@ MonoBehaviour:
   fieldSize: {x: 40, y: 40}
   npcPrefab: {fileID: -8274956806682146455, guid: 7b6d690e35743024f8ed77368defa1f7, type: 3}
   npcMoveSpeed: 1
+  chanceWantToCashOut: 0.5
