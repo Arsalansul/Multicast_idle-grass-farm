@@ -2,20 +2,29 @@ using System;
 
 public static class GameEvents
 {
+    //grass events
     public static event Action<IGrass> OnGrassTriggerEntered;
     public static event Action<IGrass> OnGrassTriggerExited;
     public static event Action<IGrass> OnGrassDestroyed;
     public static event Action<IGrass> OnGrassMowing;
+    //inventory events
     public static event Action<int> OnCoinsChanged;
     public static event Action<int> OnGrassCollectedChanged;
     public static event Action OnGrassCashOut;
+    //cashBox evets
     public static event Action<CashBox> OnCashBoxEntered;
     public static event Action<CashBox> OnCashBoxExited;
+    public static event Action<CashBox,ICharacter> OnCashBoxCharacterInLine;
+    public static event Action<CashBox, ICharacter> OnCashBoxCharacterLeaveLine;
+    //forge events
     public static event Action<IForge> OnForgeEntered;
     public static event Action<IForge> OnForgeExited;
+    //ui buttons
     public static event Action OnForgeUIClosed;
     public static event Action<IForge> OnForgeUpgradeScythe;
     public static event Action OnCashBoxUIClosed;
+    public static event Action<CashBox> OnCashBoxUIWantToQueue;
+    //
     
     public static void InvokeGrassTriggerEntered(IGrass target)
     {
@@ -62,6 +71,16 @@ public static class GameEvents
         OnCashBoxExited?.Invoke(cashBox);
     }
     
+    public static void InvokeCashBoxCharacterInLine(CashBox cashBox, ICharacter character)
+    {
+        OnCashBoxCharacterInLine?.Invoke(cashBox, character);
+    }
+    
+    public static void InvokeCashBoxCharacterLeaveLine(CashBox cashBox, ICharacter character)
+    {
+        OnCashBoxCharacterLeaveLine?.Invoke(cashBox, character);
+    }
+    
     public static void InvokeForgeEntered(IForge forge)
     {
         OnForgeEntered?.Invoke(forge);
@@ -85,5 +104,10 @@ public static class GameEvents
     public static void InvokeCashBoxUIClosed()
     {
         OnCashBoxUIClosed?.Invoke();
+    }
+
+    public static void InvokeCashBoxUIWantToQueue(CashBox cashBox)
+    {
+        OnCashBoxUIWantToQueue?.Invoke(cashBox);
     }
 }

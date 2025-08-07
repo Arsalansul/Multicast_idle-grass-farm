@@ -20,9 +20,11 @@ namespace Core
             GameEvents.OnCashBoxEntered += OnCashBoxEntered;
             GameEvents.OnCashBoxExited += OnCashBoxExited;
             GameEvents.OnCashBoxUIClosed += OnCashBoxUIClosed;
+            GameEvents.OnCashBoxUIWantToQueue += OnCashBoxUIWantToQueue;
+            GameEvents.OnGrassCashOut += OnGrassCashOut;
             
             forgeUI.Close();
-            cashBoxUI.Close();
+            cashBoxUI.SetState(CashBoxUIStates.closed);
             inventoryUI.UpdateAll(SaveManager.Instance.GetCoins(), SaveManager.Instance.GetGrass());
         }
 
@@ -35,6 +37,8 @@ namespace Core
             GameEvents.OnCashBoxEntered -= OnCashBoxEntered;
             GameEvents.OnCashBoxExited -= OnCashBoxExited;
             GameEvents.OnCashBoxUIClosed -= OnCashBoxUIClosed;
+            GameEvents.OnCashBoxUIWantToQueue -= OnCashBoxUIWantToQueue;
+            GameEvents.OnGrassCashOut -= OnGrassCashOut;
         }
         private void OnForgeEntered(IForge forge)
         {
@@ -58,18 +62,34 @@ namespace Core
         private void OnCashBoxEntered(CashBox cashBox)
         {
             this.cashBox = cashBox;
+            var uiState = cashBox.IsPlayerInQueue ? 
+                (cashBox.IsNextInQueueIsPlayer ? CashBoxUIStates.canCashout : CashBoxUIStates.inQueue) : 
+                CashBoxUIStates.wantToQueue;
+            cashBoxUI.SetState(uiState);
             cashBoxUI.Open(cashBox);
         }
 
         private void OnCashBoxExited(CashBox cashBox)
         {
             this.cashBox = null;
-            cashBoxUI.Close();
+            
+            var uiState = cashBox.IsPlayerInQueue ? CashBoxUIStates.inQueue : CashBoxUIStates.closed;
+            cashBoxUI.SetState(uiState);
         }
 
         private void OnCashBoxUIClosed()
         {
             cashBox = null;
+        }
+
+        private void OnCashBoxUIWantToQueue(CashBox cashBox)
+        {
+            cashBox.EnqueuePlayer();
+        }
+
+        private void OnGrassCashOut()
+        {
+            cashBoxUI.SetState(CashBoxUIStates.closed);
         }
     }
 }
