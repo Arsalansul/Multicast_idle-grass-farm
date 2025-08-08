@@ -158,23 +158,34 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 
         var cosAngleThreshold = Mathf.Cos(scythe.Angle / 2 * Mathf.Deg2Rad);
 
+        var cardinalDirections = new[] { Vector3.forward, Vector3.back, Vector3.right, Vector3.left };
+
         foreach (var grass in scythe.Grasses)
         {
             var toObj = grass.transform.position - transform.position;
             var distance = toObj.magnitude;
-            
+
+            var boxSize = (grass as BoxCollider).size;
+            var boxSize2 = new Vector2(boxSize.x, boxSize.z);
+            var radius = boxSize2.magnitude;
             // если, объект под нами
-            if (distance < (grass as BoxCollider).size.magnitude / 2)
+            if (distance < radius / 2)
             {
                 grassesInCone.Add(grass);
                 continue;
             }
-            float dotProduct = Vector3.Dot(transform.forward, toObj.normalized);
 
-            // Проверяем, что объект находится внутри угла конуса
-            if (dotProduct > cosAngleThreshold)
+            foreach (var dir in cardinalDirections)
             {
-                grassesInCone.Add(grass);
+                toObj = grass.transform.position - transform.position + dir * radius / 2;
+                float dotProduct = Vector3.Dot(transform.forward, toObj.normalized);
+
+                // Проверяем, что объект находится внутри угла конуса
+                if (dotProduct > cosAngleThreshold)
+                {
+                    grassesInCone.Add(grass);
+                    break;
+                }
             }
         }
     }
