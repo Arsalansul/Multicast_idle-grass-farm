@@ -14,7 +14,8 @@ public class CashBox : MonoBehaviour
     private Vector3 queueDirection = new Vector3(0, 0, 1);
     
     public bool IsPlayerInQueue => playerInQueue != null;
-    public bool IsNextInQueueIsPlayer => queue.Peek() == playerInQueue;
+    public bool IsNextInQueueIsPlayer => queue?.Count > 0 && queue.Peek() == playerInQueue;
+    public bool IsPlayerInRange => playerCollider != null;
     public Vector3 QueueDirection => queueDirection;
     public bool CanDequeue => timer >= timeToDequeue;
     

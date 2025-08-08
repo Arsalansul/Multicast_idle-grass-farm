@@ -14,6 +14,7 @@ public class Scythe : MonoBehaviour
     public int Damage => damageLevel + 1;
     public float Range => rangeLevel + 1;
     public float Angle => angleLevel + 30;
+    public HashSet<Collider> Grasses => grasses;
     
     private void Start()
     {
@@ -56,35 +57,6 @@ public class Scythe : MonoBehaviour
     public void SetDamageLevel(int damageLevel)
     {
         this.damageLevel = damageLevel;
-    }
-    
-    public HashSet<Collider> SelectInCone()
-    {
-        var objectsInCone = new HashSet<Collider>();
-
-        var cosAngleThreshold = Mathf.Cos(Angle / 2 * Mathf.Deg2Rad);
-
-        foreach (var grass in grasses)
-        {
-            var toObj = grass.transform.position - transform.position;
-            var distance = toObj.magnitude;
-            
-            // если, объект под нами
-            if (distance < (grass as BoxCollider).size.magnitude / 2)
-            {
-                objectsInCone.Add(grass);
-                continue;
-            }
-            float dotProduct = Vector3.Dot(transform.forward, toObj.normalized);
-
-            // Проверяем, что объект находится внутри угла конуса
-            if (dotProduct > cosAngleThreshold)
-            {
-                objectsInCone.Add(grass);
-            }
-        }
-
-        return objectsInCone;
     }
 
     private void OnGrassDestroyed(IGrass grass)

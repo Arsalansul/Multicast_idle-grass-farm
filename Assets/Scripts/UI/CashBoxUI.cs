@@ -16,11 +16,13 @@ public class CashBoxUI : MonoBehaviour
         queueButton.onClick.AddListener(OnWantToQueue);
 
         GameEvents.OnCashBoxCharacterInLine += OnCashBoxCharacterInLine;
+        GameEvents.OnCashBoxCharacterLeaveLine += OnCashBoxCharacterLeaveLine;
     }
 
     void OnDestroy()
     {
         GameEvents.OnCashBoxCharacterInLine -= OnCashBoxCharacterInLine;
+        GameEvents.OnCashBoxCharacterLeaveLine -= OnCashBoxCharacterLeaveLine;
     }
 
     private void Close()
@@ -102,6 +104,14 @@ public class CashBoxUI : MonoBehaviour
                 (cashBox.IsNextInQueueIsPlayer ? CashBoxUIStates.canCashout : CashBoxUIStates.inQueue) : 
                 CashBoxUIStates.wantToQueue;
             SetState(uiState);
+        }
+    }
+
+    private void OnCashBoxCharacterLeaveLine(CashBox cashBox, ICharacter character)
+    {
+        if (cashBox.IsNextInQueueIsPlayer && cashBox.IsPlayerInRange)
+        {
+            SetState(CashBoxUIStates.canCashout);
         }
     }
 }

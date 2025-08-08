@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -9,10 +10,12 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
     
     private float moveSpeed;
 
-    private bool CanMow => scythe.SelectInCone().Count() > 0;
+    private bool CanTryMow => scythe.Grasses.Count > 0;
     private bool mowing;
     private float mowingTime;
     private float mowSpeed;
+    
+    private HashSet<Collider> grassesInCone;
     
     private PlayerConfig config => ConfigManager.Instance.GetPlayerConfig();
     
@@ -29,6 +32,8 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         animator.SetFloat(AnimatorParams.mowSpeedMultiplier.ToString(), mowSpeed);
         
         scytheAngle.gameObject.SetActive(config.ShowScytheAngle);
+
+        grassesInCone = new HashSet<Collider>();
     }
 
     void Update()
@@ -43,11 +48,17 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
             return;
         }
         
-        if (Input.GetKeyDown(KeyCode.Space) && CanMow)
+        if (Input.GetKeyDown(KeyCode.Space) && CanTryMow)
         {
-            animator.SetBool(AnimatorParams.walk.ToString(), false);
-            Mow();
-            return;
+            SelectGrassesInCone();
+
+            if (grassesInCone.Count > 0)
+            {
+                animator.SetBool(AnimatorParams.walk.ToString(), false);
+                Mow();
+                return;
+            }
+            grassesInCone.Clear();
         }
 
         CheckMovingInput();
@@ -67,10 +78,9 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 
     public void Mow()
     {
-        var grasses = scythe.SelectInCone();
         animator.SetBool(AnimatorParams.mow.ToString(), true);
         mowing = true;
-        GameEvents.InvokeGrassStartMowing(grasses.Select(g => g.GetComponent<IGrass>()), config.BaseTimeToMow/mowSpeed);
+        GameEvents.InvokeGrassStartMowing(grassesInCone.Select(g => g.GetComponent<IGrass>()), config.BaseTimeToMow/mowSpeed);
     }
 
     public void StopMowing()
@@ -99,7 +109,7 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
     
     private void GrassMowed()
     {
-        GameEvents.InvokeGrassMowing(scythe.SelectInCone().Select(g => g.GetComponent<IGrass>()), scythe.Damage);
+        GameEvents.InvokeGrassMowing(grassesInCone.Select(g => g.GetComponent<IGrass>()), scythe.Damage);
         StopMowing();
     }
 
@@ -140,5 +150,32 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         endAngle = Mathf.Repeat(endAngle, 360);
         scytheAngle.material.SetFloat("_StartAngle", startAngle);
         scytheAngle.material.SetFloat("_EndAngle", endAngle);
+    }
+    
+    private void SelectGrassesInCone()
+    {
+        grassesInCone.Clear();
+
+        var cosAngleThreshold = Mathf.Cos(scythe.Angle / 2 * Mathf.Deg2Rad);
+
+        foreach (var grass in scythe.Grasses)
+        {
+            var toObj = grass.transform.position - transform.position;
+            var distance = toObj.magnitude;
+            
+            // если, объект под нами
+            if (distance < (grass as BoxCollider).size.magnitude / 2)
+            {
+                grassesInCone.Add(grass);
+                continue;
+            }
+            float dotProduct = Vector3.Dot(transform.forward, toObj.normalized);
+
+            // Проверяем, что объект находится внутри угла конуса
+            if (dotProduct > cosAngleThreshold)
+            {
+                grassesInCone.Add(grass);
+            }
+        }
     }
 }
