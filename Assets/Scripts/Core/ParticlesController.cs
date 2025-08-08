@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ParticlesController : MonoBehaviour
@@ -13,9 +14,12 @@ public class ParticlesController : MonoBehaviour
         GameEvents.OnStartMowing -= OnGrassMowing;
     }
 
-    private void OnGrassMowing(IGrass grass, float time)
+    private void OnGrassMowing(IEnumerable<IGrass> grasses, float time)
     {
-        StartCoroutine(PlayGrassParticles((grass as MonoBehaviour).transform.position, time));
+        foreach (IGrass grass in grasses)
+        {
+            StartCoroutine(PlayGrassParticles((grass as MonoBehaviour).transform.position, time));
+        }
     }
 
     private IEnumerator PlayGrassParticles(Vector3 position, float time)

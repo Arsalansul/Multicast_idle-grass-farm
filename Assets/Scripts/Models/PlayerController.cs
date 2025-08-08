@@ -1,15 +1,14 @@
-using System;
+using System.Linq;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 {
     [SerializeField] private Animator animator;
-
-    private IGrass grass;
+    [SerializeField] private Scythe scythe;
     
     private float moveSpeed;
 
-    private bool CanMow => grass != null;
+    private bool CanMow => scythe.SelectInCone().Count() > 0;
     private bool mowing;
     private float mowingTime;
     private float mowSpeed;
@@ -25,17 +24,8 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         animator.SetBool(AnimatorParams.mow.ToString(), false);
         animator.SetFloat(AnimatorParams.walkSpeedMultiplier.ToString(), moveSpeed);
         animator.SetFloat(AnimatorParams.mowSpeedMultiplier.ToString(), mowSpeed);
-
-        GameEvents.OnGrassTriggerEntered += OnGrassEntered;
-        GameEvents.OnGrassTriggerExited += OnGrassExited;
-        GameEvents.OnGrassDestroyed += OnGrassExited;
-    }
-
-    private void OnDestroy()
-    {
-        GameEvents.OnGrassTriggerEntered -= OnGrassEntered;
-        GameEvents.OnGrassTriggerExited -= OnGrassExited;
-        GameEvents.OnGrassDestroyed -= OnGrassExited;
+        
+        scythe.SetRange(5);
     }
 
     void Update()
@@ -73,10 +63,10 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 
     public void Mow()
     {
-        Rotate((grass as MonoBehaviour).transform.position - transform.position);
+        var grasses = scythe.SelectInCone();
         animator.SetBool(AnimatorParams.mow.ToString(), true);
         mowing = true;
-        GameEvents.InvokeGrassStartMowing(grass, config.BaseTimeToMow/mowSpeed);
+        GameEvents.InvokeGrassStartMowing(grasses.Select(g => g.GetComponent<IGrass>()), config.BaseTimeToMow/mowSpeed);
     }
 
     public void StopMowing()
@@ -85,20 +75,10 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         mowing = false;
         mowingTime = 0;
     }
-
-    private void OnGrassEntered(IGrass grass)
-    {
-        this.grass = grass;
-    }
-
-    private void OnGrassExited(IGrass grass)
-    {
-        this.grass = null;
-    }
     
     private void GrassMowed()
     {
-        GameEvents.InvokeGrassMowing(grass);
+        GameEvents.InvokeGrassMowing(scythe.SelectInCone().Select(g => g.GetComponent<IGrass>()));
         StopMowing();
     }
 

@@ -1,13 +1,12 @@
 using System;
+using System.Collections.Generic;
 
 public static class GameEvents
 {
     //grass events
-    public static event Action<IGrass> OnGrassTriggerEntered;
-    public static event Action<IGrass> OnGrassTriggerExited;
     public static event Action<IGrass> OnGrassDestroyed;
     public static event Action<IGrass> OnGrassMowing;
-    public static event Action<IGrass, float> OnStartMowing;
+    public static event Action<IEnumerable<IGrass>, float> OnStartMowing;
     //inventory events
     public static event Action<int> OnCoinsChanged;
     public static event Action<int> OnGrassCollectedChanged;
@@ -26,29 +25,22 @@ public static class GameEvents
     public static event Action<CashBox> OnCashBoxUIWantToQueue;
     //
     
-    public static void InvokeGrassTriggerEntered(IGrass target)
-    {
-        OnGrassTriggerEntered?.Invoke(target);
-    }
-    
-    public static void InvokeGrassTriggerExited(IGrass target)
-    {
-        OnGrassTriggerExited?.Invoke(target);
-    }
-    
     public static void InvokeGrassDestroyed(IGrass target)
     {
         OnGrassDestroyed?.Invoke(target);
     }
     
-    public static void InvokeGrassMowing(IGrass target)
+    public static void InvokeGrassMowing(IEnumerable<IGrass> targets)
     {
-        OnGrassMowing?.Invoke(target);
+        foreach (var target in targets)
+        {
+            OnGrassMowing?.Invoke(target);
+        }
     }
     
-    public static void InvokeGrassStartMowing(IGrass target, float time)
+    public static void InvokeGrassStartMowing(IEnumerable<IGrass> targets, float time)
     {
-        OnStartMowing?.Invoke(target, time);
+        OnStartMowing?.Invoke(targets, time);
     }
     
     public static void InvokeCoinsChanged(int count)

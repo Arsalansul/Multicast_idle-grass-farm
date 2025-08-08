@@ -6,16 +6,6 @@ public class Grass : MonoBehaviour, IGrass
 
     public int Amount => amount;
     
-    void OnTriggerEnter(Collider other) 
-    {
-        GameEvents.InvokeGrassTriggerEntered(this);
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        GameEvents.InvokeGrassTriggerExited(this);
-    }
-    
     public void OnMowing(int value)
     {
         amount -= value;

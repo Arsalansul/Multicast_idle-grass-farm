@@ -71,6 +71,7 @@
     <Compile Include="Assets\Scripts\Enums\NpcStates.cs" />
     <Compile Include="Assets\Scripts\UI\UpgradeScytheButton.cs" />
     <Compile Include="Assets\Scripts\Configs\ForgeConfig.cs" />
+    <Compile Include="Assets\Scripts\Models\Scythe.cs" />
     <Compile Include="Assets\Scripts\UI\InventoryUI.cs" />
     <Compile Include="Assets\Scripts\Core\GameEvents.cs" />
     <Compile Include="Assets\Scripts\Core\ObjectPool.cs" />
