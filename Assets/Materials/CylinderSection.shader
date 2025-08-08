@@ -57,20 +57,14 @@ Shader "Custom/CylinderSection"
                 // Convert to degrees and normalize to 0-360 range
                 float angleDeg = angleRad * (180.0 / 3.14159265359);
                 if (angleDeg < 0) angleDeg += 360;
-
-                // Convert input angles to normalized range (e.g., 0 to 360)
-                float normalizedStartAngle = fmod(_StartAngle, 360.0);
-                float normalizedEndAngle = fmod(_EndAngle, 360.0);
-
-                // Handle cases where end angle is less than start angle (e.g., 270 to 90 degrees)
-                bool outsideAngleRange = false;
-                if (normalizedStartAngle <= normalizedEndAngle)
-                {
-                    outsideAngleRange = (angleDeg < normalizedStartAngle || angleDeg > normalizedEndAngle);
-                }
-                else // Wraps around 0/360
-                {
-                    outsideAngleRange = (angleDeg < normalizedStartAngle && angleDeg > normalizedEndAngle);
+                
+                bool outsideAngleRange = false;                
+                if (_StartAngle < _EndAngle) {
+                    // Обычный случай (сектор не пересекает 0°)
+                    outsideAngleRange = (angleDeg < _StartAngle || angleDeg > _EndAngle);
+                } else {
+                    // Сектор пересекает 0° (например, 350° → 10°)
+                    outsideAngleRange = (angleDeg < _StartAngle && angleDeg > _EndAngle);
                 }
 
                 // Discard pixels outside the defined angle range
@@ -82,8 +76,7 @@ Shader "Custom/CylinderSection"
                 // Discard pixels outside the defined radius (if it's a hollow section)
                 float distFromCenter = length(planarPos);
                 if (distFromCenter > _Radius ||
-                    distFromCenter < _Radius - 0.2 && normalizedStartAngle <= normalizedEndAngle && angleDeg > normalizedStartAngle + 2 && angleDeg < normalizedEndAngle - 2 ||
-                    distFromCenter < _Radius - 0.2 && normalizedStartAngle > normalizedEndAngle && angleDeg < normalizedStartAngle - 2 && angleDeg > normalizedEndAngle + 2)
+                    distFromCenter < _Radius - 0.2 )
                 {
                     discard;
                 }
