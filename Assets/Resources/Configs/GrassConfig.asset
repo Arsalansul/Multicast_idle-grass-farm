@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e3033fee740424fb20c3b31d2df8ddf, type: 3}
   m_Name: GrassConfig
   m_EditorClassIdentifier: 
-  grassBunchesCount: 40
+  grassBunchesCount: 200
   grassAmountInBrunch: 10
   grassReward: 10
   grassPrefab: {fileID: 8670978643877891991, guid: 93a15174598761345911266168202674, type: 3}
-  fieldSize: {x: 50, y: 50}

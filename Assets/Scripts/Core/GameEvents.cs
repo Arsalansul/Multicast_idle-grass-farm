@@ -5,7 +5,7 @@ public static class GameEvents
 {
     //grass events
     public static event Action<IGrass> OnGrassDestroyed;
-    public static event Action<IGrass> OnGrassMowing;
+    public static event Action<IGrass, int> OnGrassMowing;
     public static event Action<IEnumerable<IGrass>, float> OnStartMowing;
     //inventory events
     public static event Action<int> OnCoinsChanged;
@@ -19,9 +19,11 @@ public static class GameEvents
     //forge events
     public static event Action<IForge> OnForgeEntered;
     public static event Action<IForge> OnForgeExited;
+    public static event Action<IForge> OnForgeUpgradeScytheDamage;
+    public static event Action<IForge> OnForgeUpgradeScytheRange;
+    public static event Action<IForge> OnForgeUpgradeScytheConeAngle;
     //ui buttons
     public static event Action OnForgeUIClosed;
-    public static event Action<IForge> OnForgeUpgradeScythe;
     public static event Action<CashBox> OnCashBoxUIWantToQueue;
     //
     
@@ -30,11 +32,11 @@ public static class GameEvents
         OnGrassDestroyed?.Invoke(target);
     }
     
-    public static void InvokeGrassMowing(IEnumerable<IGrass> targets)
+    public static void InvokeGrassMowing(IEnumerable<IGrass> targets, int scytheDamage)
     {
         foreach (var target in targets)
         {
-            OnGrassMowing?.Invoke(target);
+            OnGrassMowing?.Invoke(target, scytheDamage);
         }
     }
     
@@ -93,9 +95,19 @@ public static class GameEvents
         OnForgeUIClosed?.Invoke();
     }
     
-    public static void InvokeForgeUpgradeScythe(IForge forge)
+    public static void InvokeForgeUpgradeScytheDamage(IForge forge)
     {
-        OnForgeUpgradeScythe?.Invoke(forge);
+        OnForgeUpgradeScytheDamage?.Invoke(forge);
+    }
+    
+    public static void InvokeForgeUpgradeScytheRange(IForge forge)
+    {
+        OnForgeUpgradeScytheRange?.Invoke(forge);
+    }
+    
+    public static void InvokeForgeUpgradeScytheAngle(IForge forge)
+    {
+        OnForgeUpgradeScytheConeAngle?.Invoke(forge);
     }
 
     public static void InvokeCashBoxUIWantToQueue(CashBox cashBox)

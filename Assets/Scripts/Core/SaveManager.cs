@@ -9,6 +9,8 @@ public class SaveManager : MonoBehaviour
     private int mowLevel;
     private int coins;
     private int grass;
+    private int scytheConeAngleLevel;
+    private int scytheRadiusLevel;
     
     public int GetMoveSpeedLevel() => moveSpeedLevel;
 
@@ -16,6 +18,8 @@ public class SaveManager : MonoBehaviour
     public int GetMowLevel() => mowLevel;
     public int GetCoins() => coins;
     public int GetGrass() => grass;
+    public int GetScytheConeAngleLevel() => scytheConeAngleLevel;
+    public int GetScytheRadiusLevel() => scytheRadiusLevel;
     
     private void Awake()
     {
@@ -38,6 +42,8 @@ public class SaveManager : MonoBehaviour
         mowLevel = PlayerPrefs.GetInt("mowLevel");
         coins = PlayerPrefs.GetInt("coins");
         grass = PlayerPrefs.GetInt("grass");
+        scytheConeAngleLevel = PlayerPrefs.GetInt("scytheConeAngleLevel");
+        scytheRadiusLevel = PlayerPrefs.GetInt("scytheRadiusLevel");
     }
 
     public void SetMowLevel(int value)
@@ -68,5 +74,16 @@ public class SaveManager : MonoBehaviour
     {
         mowSpeedLevel = value;
         PlayerPrefs.SetInt("mowSpeedLevel", mowSpeedLevel);
+    }
+    
+    public void SetScytheConeAngleLevel(int value)
+    {
+        scytheConeAngleLevel = value;
+        PlayerPrefs.SetInt("scytheConeAngleLevel", value);
+    }
+    public void SetScytheRadius(int value)
+    {
+        scytheRadiusLevel = value;
+        PlayerPrefs.SetInt("scytheRadiusLevel", value);
     }
 }

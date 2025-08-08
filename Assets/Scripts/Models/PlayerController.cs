@@ -5,6 +5,7 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 {
     [SerializeField] private Animator animator;
     [SerializeField] private Scythe scythe;
+    [SerializeField] private bool showScytheAngle;
     
     private float moveSpeed;
 
@@ -19,13 +20,13 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
     {
         moveSpeed = config.BaseMoveSpeed + SaveManager.Instance.GetMoveSpeedLevel();
         mowSpeed = SaveManager.Instance.GetMowSpeedLevel() + 1;
+
+        UpdateScytheParams();
         
         animator.SetBool(AnimatorParams.walk.ToString(), false);
         animator.SetBool(AnimatorParams.mow.ToString(), false);
         animator.SetFloat(AnimatorParams.walkSpeedMultiplier.ToString(), moveSpeed);
         animator.SetFloat(AnimatorParams.mowSpeedMultiplier.ToString(), mowSpeed);
-        
-        scythe.SetRange(5);
     }
 
     void Update()
@@ -75,10 +76,25 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         mowing = false;
         mowingTime = 0;
     }
+
+    public void SetMowLevel(int mowLevel)
+    {
+        scythe.SetDamageLevel(mowLevel);
+    }
+    
+    public void SetRangeLevel(int rangeLevel)
+    {
+        scythe.SetRangeLevel(rangeLevel);
+    }
+    
+    public void SetAngleLevel(int angleLevel)
+    {
+        scythe.SetAngleLevel(angleLevel);
+    }
     
     private void GrassMowed()
     {
-        GameEvents.InvokeGrassMowing(scythe.SelectInCone().Select(g => g.GetComponent<IGrass>()));
+        GameEvents.InvokeGrassMowing(scythe.SelectInCone().Select(g => g.GetComponent<IGrass>()), scythe.Damage);
         StopMowing();
     }
 
@@ -98,5 +114,12 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         {
             animator.SetBool(AnimatorParams.walk.ToString(), false);
         }
+    }
+
+    public void UpdateScytheParams()
+    {
+        scythe.SetAngleLevel(SaveManager.Instance.GetScytheConeAngleLevel());
+        scythe.SetRangeLevel(SaveManager.Instance.GetScytheRadiusLevel());
+        scythe.SetDamageLevel(SaveManager.Instance.GetMowLevel());
     }
 }

@@ -11,6 +11,12 @@ public class Inventory
     {
         coins = SaveManager.Instance.GetCoins();
         grassCount = SaveManager.Instance.GetGrass();
+        GameEvents.OnGrassMowing += OnGrassMowing;
+    }
+
+    public void Unsubscribe()
+    {
+        GameEvents.OnGrassMowing -= OnGrassMowing;
     }
     
     public void AddCoins(int value)
@@ -31,5 +37,11 @@ public class Inventory
     {
         AddCoins(grassCount * cost);
         AddGrass(-grassCount);
+    }
+
+    private void OnGrassMowing(IGrass grass, int damage)
+    {
+        var minValue = Mathf.Min(grass.Amount, damage);
+        AddGrass(minValue);
     }
 }

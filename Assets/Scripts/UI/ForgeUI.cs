@@ -4,14 +4,18 @@ using UnityEngine.UI;
 public class ForgeUI : MonoBehaviour
 {
     [SerializeField] private Button closeButton;
-    [SerializeField] private UpgradeScytheButton upgradeScytheButton;
+    [SerializeField] private UpgradeScytheButton upgradeScytheDamageButton;
+    [SerializeField] private UpgradeScytheButton upgradeScytheRangeButton;
+    [SerializeField] private UpgradeScytheButton upgradeScytheConeAngleButton;
 
     private IForge forge;
     
     void Start()
     {
         closeButton.onClick.AddListener(Close);
-        upgradeScytheButton.AddListener(UpgradeScythe);
+        upgradeScytheDamageButton.AddListener(UpgradeScytheDamage);
+        upgradeScytheRangeButton.AddListener(UpgradeScytheRange);
+        upgradeScytheConeAngleButton.AddListener(UpgradeScytheConeAngle);
     }
     
     public void Close()
@@ -24,18 +28,41 @@ public class ForgeUI : MonoBehaviour
     public void Open(IForge forge)
     {
         this.forge = forge;
-        UpdateUpgradeScytheButtonText();
+        UpdateUpgradeScytheDamageButtonText();
+        UpdateUpgradeScytheRangeButtonText();
+        UpdateUpgradeScytheConeAngleButtonText();
         gameObject.SetActive(true);
     }
 
-    private void UpgradeScythe()
+    private void UpgradeScytheDamage()
     {
-        forge.UpgradeScythe();
-        UpdateUpgradeScytheButtonText();
+        forge.UpgradeScytheDamage();
+        UpdateUpgradeScytheDamageButtonText();
     }
 
-    private void UpdateUpgradeScytheButtonText()
+    private void UpdateUpgradeScytheDamageButtonText()
     {
-        upgradeScytheButton.SetText($"Upgrade scythe\nCost: {forge.GetUpgradeScytheCost()}");
+        upgradeScytheDamageButton.SetText($"Upgrade scythe damage\nCost: {forge.GetUpgradeScytheDamageCost()}");
+    }
+    private void UpgradeScytheRange()
+    {
+        forge.UpgradeScytheRange();
+        UpdateUpgradeScytheRangeButtonText();
+    }
+
+    private void UpdateUpgradeScytheRangeButtonText()
+    {
+        upgradeScytheRangeButton.SetText($"Upgrade scythe range\nCost: {forge.GetUpgradeScytheRangeCost()}");
+    }
+    
+    private void UpgradeScytheConeAngle()
+    {
+        forge.UpgradeScytheConeAngle();
+        UpdateUpgradeScytheConeAngleButtonText();
+    }
+
+    private void UpdateUpgradeScytheConeAngleButtonText()
+    {
+        upgradeScytheConeAngleButton.SetText($"Upgrade scythe cone angle\nCost: {forge.GetUpgradeScytheConeAngleCost()}");
     }
 }

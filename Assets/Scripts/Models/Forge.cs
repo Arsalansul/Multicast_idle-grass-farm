@@ -19,10 +19,20 @@ public class Forge : MonoBehaviour, IForge
             GameEvents.InvokeForgeExited(this);
         }
     }
-    
-    public void UpgradeScythe()
+
+    public void UpgradeScytheDamage()
     {
-        GameEvents.InvokeForgeUpgradeScythe(this);
+        GameEvents.InvokeForgeUpgradeScytheDamage(this);
+    }
+
+    public void UpgradeScytheRange()
+    {
+        GameEvents.InvokeForgeUpgradeScytheRange(this);
+    }
+
+    public void UpgradeScytheConeAngle()
+    {
+        GameEvents.InvokeForgeUpgradeScytheAngle(this);
     }
 
     public void UpgradeBoots()
@@ -30,8 +40,18 @@ public class Forge : MonoBehaviour, IForge
         throw new System.NotImplementedException();
     }
 
-    public int GetUpgradeScytheCost()
+    public int GetUpgradeScytheDamageCost()
     {
-        return (SaveManager.Instance.GetMowLevel() + 1) * Config.BaseUpgradeScytheCost;
+        return (SaveManager.Instance.GetMowLevel() + 1) * Config.BaseUpgradeScytheDamageCost;
+    }
+
+    public int GetUpgradeScytheRangeCost()
+    {
+        return (SaveManager.Instance.GetScytheRadiusLevel() + 1) * Config.BaseUpgradeScytheRangeCost;
+    }
+
+    public int GetUpgradeScytheConeAngleCost()
+    {
+        return (SaveManager.Instance.GetScytheConeAngleLevel() + 1) * Config.BaseUpgradeScytheAngeCost;
     }
 }

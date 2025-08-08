@@ -18,17 +18,20 @@ public class GameManager : MonoBehaviour
         
         grassManager = new GrassManager(GameConfig.FieldSize);
 
-        GameEvents.OnGrassMowing += OnGrassMowing;
         GameEvents.OnGrassCashOut += OnGrassCashOut;
-        GameEvents.OnForgeUpgradeScythe += OnUpgradeScythe;
+        GameEvents.OnForgeUpgradeScytheDamage += OnUpgradeScytheDamage;
+        GameEvents.OnForgeUpgradeScytheRange += OnForgeUpgradeScytheRange;
+        GameEvents.OnForgeUpgradeScytheConeAngle += OnForgeUpgradeScytheConeAngle;
     }
 
     void OnDestroy()
     {
-        GameEvents.OnGrassMowing -= OnGrassMowing;
         GameEvents.OnGrassCashOut -= OnGrassCashOut;
-        GameEvents.OnForgeUpgradeScythe -= OnUpgradeScythe;
-        grassManager.OnDestroy();
+        GameEvents.OnForgeUpgradeScytheDamage -= OnUpgradeScytheDamage;
+        GameEvents.OnForgeUpgradeScytheRange -= OnForgeUpgradeScytheRange;
+        GameEvents.OnForgeUpgradeScytheConeAngle -= OnForgeUpgradeScytheConeAngle;
+        grassManager.Unsubscribe();
+        inventory.Unsubscribe();
     }
 
     private void OnGrassCashOut()
@@ -36,20 +39,36 @@ public class GameManager : MonoBehaviour
         inventory.CashOutGrass(GrassConfig.GrassReward);
     }
 
-    private void OnGrassMowing(IGrass grass)
+    private void OnUpgradeScytheDamage(IForge forge)
     {
-        var grassAmount = (SaveManager.Instance.GetMowLevel() + 1) * 1; //можно придумать какую-нибудь формулу от уровня mowingLevel
-        var minValue = Mathf.Min(grass.Amount, grassAmount);
-        inventory.AddGrass(minValue);
-        grassManager.OnGrassMowing(grass, minValue);
-    }
-
-    private void OnUpgradeScythe(IForge forge)
-    {
-        var cost = forge.GetUpgradeScytheCost();
+        var cost = forge.GetUpgradeScytheDamageCost();
         if (inventory.Coins < cost) return;
         
         inventory.AddCoins(-cost);
-        SaveManager.Instance.SetMowLevel(SaveManager.Instance.GetMowLevel() + 1);
+        var value = SaveManager.Instance.GetMowLevel() + 1;
+        player.SetMowLevel(value);
+        SaveManager.Instance.SetMowLevel(value);
+    }
+
+    private void OnForgeUpgradeScytheConeAngle(IForge forge)
+    {
+        var cost = forge.GetUpgradeScytheConeAngleCost();
+        if (inventory.Coins < cost) return;
+        
+        inventory.AddCoins(-cost);
+        var value = SaveManager.Instance.GetScytheConeAngleLevel() + 1;
+        player.SetAngleLevel(value);
+        SaveManager.Instance.SetScytheConeAngleLevel(value);
+    }
+
+    private void OnForgeUpgradeScytheRange(IForge forge)
+    {
+        var cost = forge.GetUpgradeScytheRangeCost();
+        if (inventory.Coins < cost) return;
+        
+        inventory.AddCoins(-cost);
+        var value = SaveManager.Instance.GetScytheRadiusLevel() + 1;
+        player.SetRangeLevel(value);
+        SaveManager.Instance.SetScytheRadius(value);
     }
 }

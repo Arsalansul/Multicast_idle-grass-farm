@@ -1,6 +1,10 @@
 public interface IForge
 {
-    void UpgradeScythe();
+    void UpgradeScytheDamage();
+    void UpgradeScytheRange();
+    void UpgradeScytheConeAngle();
     void UpgradeBoots();
-    int GetUpgradeScytheCost();
+    int GetUpgradeScytheDamageCost();
+    int GetUpgradeScytheRangeCost();
+    int GetUpgradeScytheConeAngleCost();
 }

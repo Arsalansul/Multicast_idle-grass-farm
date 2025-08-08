@@ -4,10 +4,17 @@ using UnityEngine;
 public class Scythe : MonoBehaviour
 {
     [SerializeField] private SphereCollider sphereCollider;
+
+    private int damageLevel;
+    private int rangeLevel;
+    private int angleLevel;
     
-    private float coneAngle = 30f;
     private HashSet<Collider> grasses;
 
+    public int Damage => damageLevel + 1;
+    public float Range => rangeLevel + 1;
+    public float Angle => angleLevel + 30;
+    
     private void Start()
     {
         grasses = new HashSet<Collider>();
@@ -35,16 +42,27 @@ public class Scythe : MonoBehaviour
         GameEvents.OnGrassDestroyed -= OnGrassDestroyed;
     }
 
-    public void SetRange(float radius)
+    public void SetRangeLevel(int rangeLevel)
     {
-        sphereCollider.radius = radius;
+        this.rangeLevel = rangeLevel;
+        sphereCollider.radius = Range;
+    }
+
+    public void SetAngleLevel(int angleLevel)
+    {
+        this.angleLevel = angleLevel;
+    }
+
+    public void SetDamageLevel(int damageLevel)
+    {
+        this.damageLevel = damageLevel;
     }
     
     public HashSet<Collider> SelectInCone()
     {
         var objectsInCone = new HashSet<Collider>();
 
-        var cosAngleThreshold = Mathf.Cos(coneAngle * Mathf.Deg2Rad);
+        var cosAngleThreshold = Mathf.Cos(Angle * Mathf.Deg2Rad);
 
         foreach (var grass in grasses)
         {

@@ -12,18 +12,21 @@ public class GrassManager
     {
         config = ConfigManager.Instance.GetGrassConfig();
         GameEvents.OnGrassDestroyed += OnGrassDestroyed;
+        GameEvents.OnGrassMowing += OnGrassMowing;
         this.fieldSize = fieldSize;
         SpawnGrass();
     }
     
-    public void OnDestroy()
+    public void Unsubscribe()
     {
         GameEvents.OnGrassDestroyed -= OnGrassDestroyed;
+        GameEvents.OnGrassMowing -= OnGrassMowing;
     }
 
-    public void OnGrassMowing(IGrass grass, int value)
+    private void OnGrassMowing(IGrass grass, int damage)
     {
-        grass.OnMowing(value);
+        var minValue = Mathf.Min(grass.Amount, damage);
+        grass.OnMowing(minValue);
     }
 
     private void SpawnGrass()
