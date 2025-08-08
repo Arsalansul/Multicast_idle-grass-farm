@@ -27,7 +27,6 @@ public class CashBoxUI : MonoBehaviour
     {
         cashBox = null;
         gameObject.SetActive(false);
-        GameEvents.InvokeCashBoxUIClosed();
     }
 
     public void Open(CashBox cashBox)

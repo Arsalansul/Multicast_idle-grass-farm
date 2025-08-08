@@ -76,6 +76,7 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         Rotate((grass as MonoBehaviour).transform.position - transform.position);
         animator.SetBool(AnimatorParams.mow.ToString(), true);
         mowing = true;
+        GameEvents.InvokeGrassStartMowing(grass, config.BaseTimeToMow/mowSpeed);
     }
 
     public void StopMowing()

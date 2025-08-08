@@ -7,6 +7,7 @@ public static class GameEvents
     public static event Action<IGrass> OnGrassTriggerExited;
     public static event Action<IGrass> OnGrassDestroyed;
     public static event Action<IGrass> OnGrassMowing;
+    public static event Action<IGrass, float> OnStartMowing;
     //inventory events
     public static event Action<int> OnCoinsChanged;
     public static event Action<int> OnGrassCollectedChanged;
@@ -22,7 +23,6 @@ public static class GameEvents
     //ui buttons
     public static event Action OnForgeUIClosed;
     public static event Action<IForge> OnForgeUpgradeScythe;
-    public static event Action OnCashBoxUIClosed;
     public static event Action<CashBox> OnCashBoxUIWantToQueue;
     //
     
@@ -44,6 +44,11 @@ public static class GameEvents
     public static void InvokeGrassMowing(IGrass target)
     {
         OnGrassMowing?.Invoke(target);
+    }
+    
+    public static void InvokeGrassStartMowing(IGrass target, float time)
+    {
+        OnStartMowing?.Invoke(target, time);
     }
     
     public static void InvokeCoinsChanged(int count)
@@ -99,11 +104,6 @@ public static class GameEvents
     public static void InvokeForgeUpgradeScythe(IForge forge)
     {
         OnForgeUpgradeScythe?.Invoke(forge);
-    }
-    
-    public static void InvokeCashBoxUIClosed()
-    {
-        OnCashBoxUIClosed?.Invoke();
     }
 
     public static void InvokeCashBoxUIWantToQueue(CashBox cashBox)

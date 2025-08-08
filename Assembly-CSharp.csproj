@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\Configs\ConfigManager.cs" />
     <Compile Include="Assets\Scripts\Configs\GrassConfig.cs" />
+    <Compile Include="Assets\Scripts\Core\ParticlesController.cs" />
     <Compile Include="Assets\Scripts\Utils\SpawnHandler.cs" />
     <Compile Include="Assets\Scripts\Configs\PlayerConfig.cs" />
     <Compile Include="Assets\Scripts\Core\GrassManager.cs" />
@@ -72,8 +73,10 @@
     <Compile Include="Assets\Scripts\Configs\ForgeConfig.cs" />
     <Compile Include="Assets\Scripts\UI\InventoryUI.cs" />
     <Compile Include="Assets\Scripts\Core\GameEvents.cs" />
+    <Compile Include="Assets\Scripts\Core\ObjectPool.cs" />
     <Compile Include="Assets\Scripts\UI\ForgeUI.cs" />
     <Compile Include="Assets\Scripts\Models\Inventory.cs" />
+    <Compile Include="Assets\Scripts\Core\PoolManager.cs" />
     <Compile Include="Assets\Scripts\Core\SaveManager.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IFarmer.cs" />
     <Compile Include="Assets\Scripts\Enums\CashBoxUIStates.cs" />
