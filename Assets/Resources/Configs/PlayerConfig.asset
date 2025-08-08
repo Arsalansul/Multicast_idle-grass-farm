@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseMoveSpeed: 2
   baseTimeToMow: 1.5
+  showScytheAngle: 0

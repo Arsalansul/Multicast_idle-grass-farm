@@ -5,7 +5,7 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
 {
     [SerializeField] private Animator animator;
     [SerializeField] private Scythe scythe;
-    [SerializeField] private bool showScytheAngle;
+    [SerializeField] private MeshRenderer scytheAngle;
     
     private float moveSpeed;
 
@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         animator.SetBool(AnimatorParams.mow.ToString(), false);
         animator.SetFloat(AnimatorParams.walkSpeedMultiplier.ToString(), moveSpeed);
         animator.SetFloat(AnimatorParams.mowSpeedMultiplier.ToString(), mowSpeed);
+        
+        scytheAngle.gameObject.SetActive(config.ShowScytheAngle);
     }
 
     void Update()
@@ -60,6 +62,7 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
     public void Rotate(Vector3 direction)
     {
         transform.rotation = Quaternion.LookRotation(direction.normalized);
+        UpdateScytheAngleShaderParams();
     }
 
     public void Mow()
@@ -85,6 +88,8 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
     public void SetRangeLevel(int rangeLevel)
     {
         scythe.SetRangeLevel(rangeLevel);
+        scytheAngle.transform.localScale = new Vector3(scythe.Range, 1, scythe.Range) * 2;
+        scytheAngle.material.SetFloat("_Radius", scythe.Range);
     }
     
     public void SetAngleLevel(int angleLevel)
@@ -116,10 +121,24 @@ public class PlayerController : MonoBehaviour, ICharacter, IFarmer
         }
     }
 
-    public void UpdateScytheParams()
+    private void UpdateScytheParams()
     {
-        scythe.SetAngleLevel(SaveManager.Instance.GetScytheConeAngleLevel());
-        scythe.SetRangeLevel(SaveManager.Instance.GetScytheRadiusLevel());
-        scythe.SetDamageLevel(SaveManager.Instance.GetMowLevel());
+        SetRangeLevel(SaveManager.Instance.GetScytheRadiusLevel());
+        SetAngleLevel(SaveManager.Instance.GetScytheConeAngleLevel());
+        SetMowLevel(SaveManager.Instance.GetMowLevel());
+        
+        UpdateScytheAngleShaderParams();
+    }
+
+    private void UpdateScytheAngleShaderParams()
+    {
+        if (!config.ShowScytheAngle) return;
+        
+        var startAngle = transform.rotation.eulerAngles.y - scythe.Angle / 2;
+        var endAngle = transform.rotation.eulerAngles.y + scythe.Angle / 2;
+        startAngle = Mathf.Repeat(startAngle, 360);
+        endAngle = Mathf.Repeat(endAngle, 360);
+        scytheAngle.material.SetFloat("_StartAngle", startAngle);
+        scytheAngle.material.SetFloat("_EndAngle", endAngle);
     }
 }

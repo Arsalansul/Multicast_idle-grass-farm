@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0690928a7f1c4f04a4cea8552a5bcd9c, type: 3}
   m_Name: ForgeConfig
   m_EditorClassIdentifier: 
-  baseUpgradeScytheCost: 5
+  baseUpgradeScytheDamageCost: 5
+  baseUpgradeScytheRangeCost: 10
+  baseUpgradeScytheAngeCost: 100

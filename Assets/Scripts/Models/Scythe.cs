@@ -62,7 +62,7 @@ public class Scythe : MonoBehaviour
     {
         var objectsInCone = new HashSet<Collider>();
 
-        var cosAngleThreshold = Mathf.Cos(Angle * Mathf.Deg2Rad);
+        var cosAngleThreshold = Mathf.Cos(Angle / 2 * Mathf.Deg2Rad);
 
         foreach (var grass in grasses)
         {
