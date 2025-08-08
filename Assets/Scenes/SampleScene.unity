@@ -3668,9 +3668,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c21adf9b875f414ba6344e49c035ee4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grassPoolConfig:
-    prefab: {fileID: 7827036588460492444, guid: 93a15174598761345911266168202674, type: 3}
-    initialSize: 10
   grassParticlesConfig:
     prefab: {fileID: 7909899494508009405, guid: 3c25c16d3c8a3c2419c19c66ef227739, type: 3}
     initialSize: 3

@@ -6,15 +6,14 @@ public class PoolManager : MonoBehaviour
     public static PoolManager Instance { get; private set; }
     
     [System.Serializable]
-    public class GrassParticlesConfig
+    public class ParticlesConfig
     {
         public ParticleSystem prefab;
         public int initialSize = 10;
     }
     
-    [SerializeField] private GrassParticlesConfig grassParticlesConfig;
+    [SerializeField] private ParticlesConfig grassParticlesConfig;
     
-    private ObjectPool<Grass> grassPool;
     private ObjectPool<ParticleSystem> grassParticlesPool;
     
     private void Awake()

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7909899494508009405}
   - component: {fileID: 5286410871439599086}
   m_Layer: 0
-  m_Name: Particle System
+  m_Name: GrassParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
